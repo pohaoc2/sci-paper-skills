@@ -1,0 +1,24 @@
+{
+  "name": "sci-paper-skills",
+  "metadata": {
+    "description": "Claude Code skills for authoring scientific papers: figure design, publication-ready figure rendering, and figure-driven manuscript outlining.",
+    "version": "0.1.0",
+    "homepage": "https://github.com/pohaoc2/sci-paper-skills"
+  },
+  "owner": {
+    "name": "pohaoc2"
+  },
+  "plugins": [
+    {
+      "name": "sci-paper-skills",
+      "description": "Figure design (brainstorm) -> rendering standards (refine) -> figure-driven manuscript outlining.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/paper-figure-brainstorm",
+        "./skills/paper-figure-refine",
+        "./skills/manuscript-outlining"
+      ]
+    }
+  ]
+}

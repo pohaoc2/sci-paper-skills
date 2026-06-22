@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Figure Refine"
+  short_description: "Publication figure rendering standards and inspection checklist"
+  default_prompt: "Use $paper-figure-refine to render and audit a publication-ready paper figure."

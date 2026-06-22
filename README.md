@@ -1,0 +1,43 @@
+# sci-paper-skills
+
+Claude Code skills for authoring scientific papers — a small pipeline from figure idea
+to manuscript scaffold:
+
+```
+paper-figure-brainstorm  →  paper-figure-refine  →  manuscript-outlining
+(layout: what & where)      (render & audit)         (outline the paper around
+ discovery, HTML mockups,    rendering standards +     finished figures: per-figure
+ select, finetune, lock      inspection checklist      deliverables, Results subheads,
+                                                       sentence-purpose scaffolds)
+```
+
+| Skill | Use it when |
+|-------|-------------|
+| **paper-figure-brainstorm** | Planning/restructuring a figure — decide panel layout via mockups before any plotting code. |
+| **paper-figure-refine** | Rendering/reviewing figure code to publication standards (fonts, spines, multi-panel layout, exports) + final inspection checklist. |
+| **manuscript-outlining** | Outlining a paper from finished figures in the voice of a reference paper, before writing prose. |
+
+The skills are generic — all project specifics (paths, figures, voice references, target
+venue) are parameters you provide each time.
+
+## Install (Claude Code plugin)
+
+```
+/plugin marketplace add pohaoc2/sci-paper-skills
+/plugin install sci-paper-skills
+```
+
+(For a private repo, the collaborator needs read access; Claude Code uses their `gh`/git
+auth to clone it.) Update later with `/plugin marketplace update sci-paper-skills`.
+
+## Install (manual, no plugin)
+
+Copy the skill folders into your skills directory:
+
+```
+cp -r skills/* ~/.claude/skills/
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
