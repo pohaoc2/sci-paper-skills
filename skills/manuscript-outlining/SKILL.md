@@ -217,11 +217,33 @@ separate `*_<venue>.md` beside it (better for 3+). Each rendered version names t
 it used and refers back to the canonical core for claim wording.
 
 ### Step 7 — Prose handoff (optional, on request)
-When the scaffold is approved, expand it into flowing prose using the two-stage method
-(scaffold → full paragraphs with transitions and integrated citations), or hand off to a
-dedicated writing skill (e.g. `scientific-writing`). **Expand in the Step-5a drafting
-order — Methods → Results → Introduction → Discussion → Abstract — finishing the Abstract
-last** so it summarizes settled text. Never leave bullets in the final manuscript text.
+When the scaffold is approved, expand it into flowing prose using a **three-stage** method
+(scaffold → topic sentences → full paragraphs with transitions and integrated citations),
+or hand off to a dedicated writing skill (e.g. `scientific-writing`). **Expand in the
+Step-5a drafting order — Methods → Results → Introduction → Discussion → Abstract —
+finishing the Abstract last** so it summarizes settled text. Never leave bullets in the
+final manuscript text.
+
+**Topic-sentence pass before full prose.** Do not jump from purpose-bullet scaffold
+straight to finished paragraphs. First write *only* the lead sentence of each paragraph or
+block — one declarative sentence stating what that unit does — and confirm the whole set
+with the user before expanding any of them. For Methods this means the **bold run-in block
+leads** (`\textbf{...}` lead-ins, typically ~3 per subsection at the voice reference's
+granularity — match its block count, e.g. *Agent representation / Simulation / Emergent
+metrics*, not one block per pipeline micro-step). Keep these topic sentences high-level:
+**defer** tool glosses (what CellViT is), hyperparameter values, metric definitions, and
+result-figure references to the expansion. Reasons this pass pays off:
+- Structure, block granularity, and ordering are cheap to review and re-cut as a set of
+  sentences, before any prose is sunk into them.
+- It surfaces scope decisions early (e.g. whether a step is its own block or folds into a
+  neighbour; whether a forward reference to a later-section result is being made; whether
+  a claim belongs in Methods vs Results) while they are still one-line edits.
+- Methods cites **schematic** figures only (the pipeline/architecture panels), never
+  result figures; the topic-sentence pass is where that line is easiest to hold.
+
+Get the topic sentences into the `.tex` and rebuild to confirm they compile (no undefined
+cites) before expanding — the same "verify the skeleton builds" discipline as Step 7's
+LaTeX scaffold.
 
 If the manuscript is written in LaTeX, scaffold a **single-root** project that mirrors the
 canonical core's sections, so prose is filled in place and the file layout matches the
@@ -297,6 +319,10 @@ exact install + build commands rather than silently skipping verification.
 - **Voice is borrowed, not invented.** Extract the rhetorical pattern from a reference
   paper; reuse its labels and cues.
 - **Scaffold-first, prose-later.** Confirm structure before writing any paragraph.
+- **Topic sentences before paragraphs.** Within prose expansion, write and confirm each
+  section's topic sentences as a set — for Methods, the bold run-in block leads at the
+  voice reference's granularity — before expanding any one into a full paragraph. Glosses,
+  values, and citations are deferred to the expansion.
 - **Abstract last.** Draft order is Methods → Results → Introduction → Discussion →
   Abstract; each section is written only after the ones it depends on are settled.
 - **Canonical core is the single source of truth.** Build content once; render per venue.
