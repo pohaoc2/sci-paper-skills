@@ -5,6 +5,24 @@ description: Publication-ready paper figure rendering standards and inspection c
 
 # Paper Figure Refine
 
+## Guiding Principle — Simple and Concise
+
+Prefer the simplest encoding that carries the message. Before adding visual ink, ask what
+it tells the reader; if nothing, remove it.
+
+- **No decorative color.** Color must encode a variable. Do not color elements by a
+  category that position or axis already identifies (e.g. one color per metric when each
+  metric has its own axis adds no information). Reserve a small, consistent palette for the
+  comparison the figure is actually about.
+- **Distinguish compared groups by the lightest sufficient cue** — fill vs. hatch, open
+  vs. filled, solid vs. dashed — not by loud color. A clean default for a two-group
+  comparison: baseline = open/white with a black edge, comparison = hatched (grayscale-
+  and colorblind-safe).
+- **Say each label once.** Shared titles belong on a shared axis (one column/row title),
+  not repeated in every sub-panel. Remove redundant subtitles and legends the axis implies.
+- **Panel letters are bold capitals** (A, B, C …), aligned by row and column.
+- Fewer panels, fewer colors, fewer words — but never drop data the deliverable needs.
+
 ## Workflow
 
 When working on a paper figure:
@@ -18,6 +36,42 @@ When working on a paper figure:
 7. Iterate render -> inspect -> fix until the checklist below holds.
 
 Do not declare a figure complete from code alone.
+
+## Verifying Overlap — Do Not Eyeball It
+
+A glance at a scaled-down render **cannot** confirm the absence of overlap; sub-pixel and
+sub-20px collisions (a value label touching a title, two labels touching, a tick label
+clipped at the axis edge) are invisible at thumbnail size. "It looks fine" is not a check.
+Before claiming no overlap, do one of:
+
+- **Measure it.** Get the drawn bounding boxes (in Matplotlib: `text.get_window_extent(renderer)`,
+  `ax.get_tightbbox`) and assert that boxes which must not touch do not intersect. This is
+  the only way to *know*.
+- **Inspect at full resolution, region by region** — open the actual exported pixels and
+  look at each dense area, not the whole figure shrunk to one screen.
+
+Usual offenders, check these first: two value labels in one narrow cell; an on-element
+label versus the title above it; the leftmost/rightmost tick label clipping the figure
+edge; long category labels under grouped bars.
+
+## Common Pitfalls (verify, don't assume)
+
+- **No-uncertainty is not zero-uncertainty.** A quantity with no error bar (e.g. a
+  distribution-level metric) must be drawn with *no* error bar (`yerr=None`), never
+  `yerr=0` — zero draws a degenerate cap that reads as a measured zero spread.
+- **Always show the axis that carries the values.** Do not delete the value axis or let
+  each small cell autoscale silently; a reader must be able to read magnitudes. When
+  comparing several quantities with *different* ranges, put same-range quantities on one
+  **shared axis** and any off-range quantity on its **own axis** — never force unlike
+  ranges onto one axis, and never drop the axis to hide the mismatch.
+- **On-element value labels need axis headroom.** Add ~15–20% headroom above the tallest
+  bar/point (plus its error bar) so labels do not collide with the frame or the title.
+- **Any non-obvious encoding needs a key.** If groups are distinguished by fill/hatch,
+  open/closed markers, or line style, include a legend stating the mapping — position or
+  hatch alone is not self-explanatory.
+- **Example/qualitative panels must show every input the result depends on.** If an output
+  is produced from some input (a reference image, a conditioning map, a paired sample),
+  show that input in the panel; do not show only the output and assert the relationship.
 
 ## Layout
 
