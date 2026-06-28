@@ -303,8 +303,19 @@ registry — escaping math/symbols for LaTeX (`±`→`$\pm$`, `→`→`$\rightar
 `ΔE`→`$\Delta E$`). The bold caption title (`\textbf{...}` lead) must read as a **complete
 declarative sentence** stating the figure's deliverable (same rule as Results subheadings),
 not a noun-phrase label; if the registry caption is a fragment, rewrite the title into a
-sentence while preserving its meaning. Figures are *copies*; note that they must be re-copied
+sentence while preserving its meaning. A caption never names an internal asset file (e.g.
+`SI_metrics.png`) or points at data living outside the document: every artifact a caption refers
+to must be a numbered float (`Fig N` / `Table N`) or a validated citation. An asset referenced
+but not actually copied into `figures/` is a dangling reference and a defect — either promote it
+to a numbered float or drop the reference. Figures are *copies*; note that they must be re-copied
 when regenerated.
+
+Size tables to the text block: a table must neither overflow `\linewidth` nor be stretched to a
+full width it does not need (a narrow table forced full-width looks as wrong as one that runs off
+the page). When a table *should* span the text width, use `tabularx` + `booktabs` with
+**ragged-right** `X` columns — the default justified `X` stretches interword spacing into ugly
+gaps — and weight the columns (`\hsize`) so cells stay on one line; otherwise let a natural
+`tabular` size to its content.
 
 Conventions: one root `main.tex` (not separate main/supplement roots) — append the SI in
 the same document after the bibliography, resetting figure/table counters to an `S`-prefix.
@@ -338,6 +349,13 @@ build artifacts (`*.aux *.bcf *.run.xml *.bbl *.fdb_latexmk` …) and the compil
 git. If LaTeX is not installed and cannot be (e.g. `sudo` needs a password), hand the user the
 exact install + build commands rather than silently skipping verification.
 
+**Compiling is necessary but not sufficient — look at the rendered floats.** A build can succeed
+while a figure or table looks wrong. After it compiles, render the page(s) carrying each figure
+and table to an image (e.g. `pdftoppm -png -f N -l N main.pdf`) and actually view them. This is
+the only way to catch a table that overflows or under-fills the text block, justified columns with
+stretched word spacing, cells wrapping awkwardly, a caption colliding with the float, or a missing
+panel — none of which raise a build error.
+
 ## Principles
 
 - **Figures first.** The outline is derived from what the figures prove, in figure order.
@@ -364,7 +382,11 @@ exact install + build commands rather than silently skipping verification.
   Edit claims only in the core, then re-render. Rendering never invents content.
 - **Every citation is validated, never recalled.** Each dataset/model/tool/method gets a
   citation confirmed against a primary source (DOI/arXiv/PubMed); unverifiable ones go on
-  an explicit to-confirm list rather than into the text.
+  an explicit to-confirm list rather than into the text. The same rule applies *inward* when
+  the work has a backing codebase: any claim about the manuscript's own system — the named
+  model, variant, config, or checkpoint that produced a result — is checked against the code,
+  and a mismatch (a misleadingly generic filename, a stale internal label) is surfaced and
+  reconciled with the user, not assumed away.
 - **Stay generic.** All inputs are parameters; never hardcode a project's files.
 
 ## References
