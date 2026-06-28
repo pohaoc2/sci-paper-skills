@@ -17,9 +17,11 @@ section subheadings and sentence-by-sentence scaffolds. Prose comes last.
 
 Two ideas drive everything here:
 
-1. **A subheading is a complete sentence that states a deliverable, not a topic.**
-   Not "Cell morphology" but "Distinct cell types possess distinct morphology
-   distributions and protein expression."
+1. **A subheading — and a figure caption title — is a complete sentence that states a
+   deliverable, not a topic.** Not "Cell morphology" but "Distinct cell types possess
+   distinct morphology distributions and protein expression." The same rule applies to the
+   bold lead of every figure/table caption: it states what the figure shows as a full
+   declarative sentence (subject + verb), not a noun-phrase label.
 2. **A scaffold bullet states the *purpose* of a sentence, not the sentence itself.**
    The voice and the rhetorical moves come from a reference paper; the scaffold only
    says what job each sentence must do.
@@ -54,11 +56,15 @@ parameters every time.
    themselves. You need, per figure: its caption and its single main deliverable. Cover
    both main and supplementary figures.
 2. **Voice reference.** One or more prior papers in the target voice. Best case: a source
-   whose Introduction annotates each sentence with its rhetorical role (e.g. LaTeX
-   `% statement`, `% context for statement`, `% necessary details`, `% example`,
-   `% echo statement`, `% solution and contributions`). If no annotated source exists,
-   read 1–2 intros in the target voice and infer the pattern, then fall back to the
-   Nature summary-paragraph template in `references/nature_summary_template.md`.
+   whose Introduction annotates each sentence with its rhetorical role. Whether or not the
+   reference is annotated, scaffolds are labeled with the skill's **canonical per-sentence
+   label taxonomy** (`% statement`, `% context for statement`, `% necessary details`,
+   `% example`, `% example details`, `% echo statement`, `% solution and contributions`) —
+   defined in Step 3. If the reference annotates its sentences with a *different* label
+   vocabulary, reuse those exact labels instead (Step 3 override rule). If no annotated
+   source exists, read 1–2 intros in the target voice for tone and the canonical labels
+   still apply; fall back to the Nature summary-paragraph template in
+   `references/nature_summary_template.md` for the paragraph arc.
 3. **Target venue(s) / journal.** Ask for this explicitly if not given — it is not
    optional filler, because it changes how the outline is *rendered*: section order (e.g.
    Methods-last vs Methods-after-Intro, Results+Discussion combined vs split), heading
@@ -105,17 +111,34 @@ Do main figures and supplementary figures in separate tables. A figure may legit
 carry two deliverables — note it; it matters in Step 4.
 
 ### Step 3 — Derive the voice pattern
-Read the voice reference. Extract:
-- **The per-sentence rhetorical labels** it uses (statement → context for statement →
-  necessary details & why it matters → example → echo statement → gap/problem →
-  solution and contributions). If the source annotates these inline, reuse the exact
-  labels. If not, name the moves you observe.
+
+**Canonical per-sentence rhetorical labels (the skill's default taxonomy).** Every
+sentence-purpose scaffold in this skill is annotated with one of these labels, carried into
+the manuscript as a `% comment` above the sentence it governs. This is the default set —
+use it as-is unless the voice reference annotates its own (see override below):
+
+- `% statement` — the paragraph's topic claim, stated declaratively.
+- `% context for statement` — why that claim matters / the situation it sits in.
+- `% necessary details` — the specific facts the reader needs to accept the statement
+  (and *why it matters*).
+- `% example` — one concrete worked instance, typically opened with "For instance,…".
+- `% example details` — the specifics of that instance, when it needs a second sentence.
+- `% echo statement` — a closing restatement that re-asserts the paragraph's claim, often
+  pivoting with "However,…" to the open gap/problem.
+- `% solution and contributions` — in the final paragraph, the "In this study, we…" move
+  plus the enumerated `(i)/(ii)/(iii)` contributions.
+
+**Override rule.** If the voice reference annotates its sentences inline with its *own*
+label vocabulary, reuse those exact labels instead (voice is borrowed, not invented). If it
+annotates nothing, the canonical set above is the default — do not invent a new taxonomy.
+
+Read the voice reference and extract, on top of the labels:
 - **Voice cues** to reproduce: e.g. declarative topic sentence, a "However,…" pivot to
   the open challenge, one worked "For instance,…" example per body paragraph, a closing
   enumerated `(i)/(ii)/(iii)` contributions sentence, tense conventions, hedging level.
 
-Capture these so the scaffolds in Step 5 use the reference's own structure rather than an
-invented one.
+Capture these so the scaffolds in Step 5 use the reference's structure (or the canonical
+default) rather than an invented one.
 
 > **Steps 2–5a build the canonical core (venue-invariant). Step 5b renders it per venue.**
 
@@ -277,7 +300,11 @@ prints no number — a common cause of "why are my Methods subsections unnumbere
 Overleaf/standalone build cannot reach the source repo), wire each `\includegraphics` with
 `\graphicspath{{figures/}}`, and transcribe the **real caption text** from the figure caption
 registry — escaping math/symbols for LaTeX (`±`→`$\pm$`, `→`→`$\rightarrow$`, `µm²`→`$\mu$m$^2$`,
-`ΔE`→`$\Delta E$`). Figures are *copies*; note that they must be re-copied when regenerated.
+`ΔE`→`$\Delta E$`). The bold caption title (`\textbf{...}` lead) must read as a **complete
+declarative sentence** stating the figure's deliverable (same rule as Results subheadings),
+not a noun-phrase label; if the registry caption is a fragment, rewrite the title into a
+sentence while preserving its meaning. Figures are *copies*; note that they must be re-copied
+when regenerated.
 
 Conventions: one root `main.tex` (not separate main/supplement roots) — append the SI in
 the same document after the bibliography, resetting figure/table counters to an `S`-prefix.
@@ -314,10 +341,18 @@ exact install + build commands rather than silently skipping verification.
 ## Principles
 
 - **Figures first.** The outline is derived from what the figures prove, in figure order.
-- **Subheadings are sentences.** Each states a deliverable a reader can verify.
+- **Subheadings — and caption titles — are sentences.** Each states a deliverable a reader
+  can verify; the bold lead of every figure/table caption is a full declarative sentence,
+  not a noun-phrase label.
 - **Scaffold bullets are purposes, not prose.** They say what a sentence must accomplish.
-- **Voice is borrowed, not invented.** Extract the rhetorical pattern from a reference
-  paper; reuse its labels and cues.
+- **Sentences carry canonical rhetorical labels.** Every scaffold sentence is tagged with
+  the skill's default per-sentence taxonomy (`% statement`, `% context for statement`,
+  `% necessary details`, `% example`, `% example details`, `% echo statement`,
+  `% solution and contributions`; defined in Step 3) and that label rides into the `.tex`
+  as a comment. This is the default, not merely a voice-ref example.
+- **Voice is borrowed, not invented.** Extract tone and cues from a reference paper; reuse
+  the reference's own label vocabulary only when it annotates one, otherwise keep the
+  canonical labels above. Never invent an ad-hoc taxonomy.
 - **Scaffold-first, prose-later.** Confirm structure before writing any paragraph.
 - **Topic sentences before paragraphs.** Within prose expansion, write and confirm each
   section's topic sentences as a set — for Methods, the bold run-in block leads at the
