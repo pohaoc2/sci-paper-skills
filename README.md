@@ -20,6 +20,15 @@ paper-figure-brainstorm  →  paper-figure-refine  →  manuscript-outlining
 The skills are generic — all project specifics (paths, figures, voice references, target
 venue) are parameters you provide each time.
 
+## Maintaining these skills
+
+Agent sessions (any model) that edit files in this repo must follow
+[MAINTENANCE.md](MAINTENANCE.md): back up before editing, keep diffs surgical, never
+weaken a rule without the user, and log incidents in [LESSONS.md](LESSONS.md) instead of
+editing a SKILL.md from a single incident. Frontmatter `description` fields state
+*when to use* only — never a workflow summary (agents follow the summary and skip the
+skill body).
+
 ## Install (Claude Code plugin)
 
 ```

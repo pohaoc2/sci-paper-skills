@@ -1,6 +1,6 @@
 ---
 name: paper-figure-brainstorm
-description: Interactive design pipeline for publication figures — runs the upfront ideation phase before any plotting code. Use when planning a new manuscript or supplement figure, deciding panel layout, choosing between layout concepts, or reworking a figure's structure. Drives a discovery → HTML mockup → select → finetune → lock loop, then hands off to paper-figure-refine for rendering and the inspection checklist.
+description: Use when planning a new manuscript or supplement figure before any plotting code exists, deciding or reworking panel layout or a figure's structure, choosing between layout arrangements, comparing layout options, or when the user is unsure how to arrange panels or asks for a layout mockup. Covers the ideation phase of a publication figure — layout decisions, not rendering.
 license: MIT license
 metadata:
     skill-author: pohaoc2
@@ -79,6 +79,22 @@ scatter, correlation heatmap).
 Capture the answers as a compact brief before moving on. If the answers reveal the
 figure is really two figures, propose splitting before designing.
 
+### Ask vs default
+
+Block on the user only for answers that change the deliverable and cannot be inferred:
+main message, main-text vs SI, venue/width class, panel inventory, must-have panels.
+For everything else, pick a default, state it, and continue:
+
+- **Consistency anchors:** if sibling figures exist in the project, reuse their
+  constants without asking; if none exist, note "no anchors found" and proceed.
+- **DPI/format:** default 300 dpi PNG plus vector PDF when the venue doesn't specify.
+- **Aspect constraints:** default to the width class's natural proportions.
+
+✅ "No sibling figures found, so no anchors; defaulting to 300 dpi + PDF. Two things I
+do need from you: main-text or SI, and the one-sentence takeaway."
+❌ Asking "should the mockup boxes be gray or white?" — mockup styling never changes
+the deliverable; it burns the user's attention budget.
+
 ## Phase 2 — Concept Mockups
 
 Propose **2–3 distinct layout concepts** and present them as a **single self-contained
@@ -141,6 +157,11 @@ The spec is the contract the rendering skill consumes:
 - **Style anchors**: palette, marker mapping, font family, and any shared constants from
   the consistency anchors in Phase 1.
 - **Main vs SI** placement and filename mapped to the figure number.
+
+A spec is locked only if **every field above is present**. A spec missing a field is
+not locked — fill it, or mark that field explicitly `TBD: <who decides>` so the gap is
+visible. Do not hand off a prose description in place of the field list; refine
+consumes fields, not paragraphs.
 
 Then invoke **paper-figure-refine** to implement the layout in plotting code, render
 it, and run the inspection checklist. Do not write plotting code in this skill — the

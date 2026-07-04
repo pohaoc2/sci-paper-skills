@@ -54,6 +54,19 @@ Usual offenders, check these first: two value labels in one narrow cell; an on-e
 label versus the title above it; the leftmost/rightmost tick label clipping the figure
 edge; long category labels under grouped bars.
 
+## Wrong-Direction Signals (change method, don't retry)
+
+Any of these means stop and change method — do not run another nudge-and-rerender round:
+
+- **Two rounds of nudging offsets/padding for the same overlap** and it still touches →
+  stop eyeballing; measure the bounding boxes (`get_window_extent`, `get_tightbbox`) and
+  compute the required offset from the numbers.
+- **Each per-panel fix breaks a different panel** → the fix is at the wrong altitude;
+  move the value into a shared constant (font size, gap, cell size) and set it once for
+  all panels instead of patching panels individually.
+- **You are about to scale an already-rendered image to make it fit** → never; go back
+  and re-render at the target size.
+
 ## Common Pitfalls (verify, don't assume)
 
 - **No-uncertainty is not zero-uncertainty.** A quantity with no error bar (e.g. a
@@ -178,3 +191,22 @@ Before finishing, open the rendered image and check:
 - Marker, legend, and color mappings match related figures.
 - Export widths match the intended single-column/full-column, half-column, or double-column classes.
 - The combined preview, when relevant, shows consistent font sizes, line weights, marker sizes, and visual density across all figures.
+
+## Done — What the Final Report Contains
+
+"Done" is a report with these parts, in order:
+
+1. The exact render command run (copy-pasteable) and the output file path(s).
+2. What was inspected: which full-resolution regions were checked, or which bounding
+   boxes were measured — named specifically, not "looks good".
+3. Checklist verdict: which items pass; any item not checked, listed as unchecked with
+   the reason.
+4. Combined-preview status, whenever more than one figure exists or a shared constant
+   changed.
+
+✅ "Rendered with `python fig3_plot.py` → `figs/fig3.png`. Inspected at full res: title
+row, x-tick edges, legend block. Measured bboxes of value labels vs panel title: no
+intersection. Checklist passes except combined preview — not run, fig3 is currently the
+only figure."
+❌ "Updated the constants and re-rendered; everything looks good now." — no command, no
+named inspection, no unchecked-items list.
