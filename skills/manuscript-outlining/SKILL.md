@@ -112,10 +112,13 @@ carry two deliverables — note it; it matters in Step 4.
 
 ### Step 3 — Derive the voice pattern
 
-**Canonical per-sentence rhetorical labels (the skill's default taxonomy).** Every
-sentence-purpose scaffold in this skill is annotated with one of these labels, carried into
-the manuscript as a `% comment` above the sentence it governs. This is the default set —
-use it as-is unless the voice reference annotates its own (see override below):
+**Canonical per-sentence rhetorical labels.** Every sentence-purpose scaffold is annotated
+with a label, carried into the manuscript as a `% comment` above the sentence it governs.
+The labels are **section-specific**: argumentative sections (Introduction, Discussion) and
+evidence sections (Results) make different rhetorical moves, so they take different sets.
+Use these as-is unless the voice reference annotates its own (see override below).
+
+**Introduction / Discussion set** (argumentative — motivate, then claim):
 
 - `% statement` — the paragraph's topic claim, stated declaratively.
 - `% context for statement` — why that claim matters / the situation it sits in.
@@ -127,6 +130,36 @@ use it as-is unless the voice reference annotates its own (see override below):
   pivoting with "However,…" to the open gap/problem.
 - `% solution and contributions` — in the final paragraph, the "In this study, we…" move
   plus the enumerated `(i)/(ii)/(iii)` contributions.
+
+**Results set** (evidence — claim, then substantiate). Results does not motivate at length
+before it asserts; the finding leads, and the rationale for seeking it is bounded to a
+single sentence. Realizes the Step-5a Results scaffold
+(why → claim → what was measured → outcome → so-what):
+
+- `% why` — *optional, at most one sentence.* The local rationale for this experiment: what
+  would be unknown, or unsafe to assume, without it. Never field-level motivation ("H&E is
+  the universal stain…") — that is Introduction. If present, `% claim` must be the very next
+  sentence. A `% why` that runs to two sentences, or that defers the finding past the
+  paragraph's opening, has turned the paragraph into an Introduction paragraph.
+- `% claim` — the finding, stated declaratively with its figure reference, as the
+  paragraph's first sentence or immediately after a one-sentence `% why`. Not a question
+  ("We next ask whether…"), not a purpose clause ("To isolate X, we…"), not a hypothetical
+  ("…which would justify…"). The reason for running the experiment belongs in `% why`; the
+  claim reports what came back.
+- `% measured` — what was run or quantified, only to the extent the outcome is unreadable
+  without it. One sentence; the full procedure belongs in Methods.
+- `% outcome` — the numbers, with the dispersion the figure actually plots. Several
+  `% outcome` sentences per paragraph are normal; qualitative observations are tagged
+  `% outcome (qualitative)`.
+- `% so-what` — the consequence for the reader, or the setup the next subsection rests on.
+  This is what makes it Results rather than a caption transcribed into prose.
+
+**Do not carry the Introduction set into Results.** `% context for statement`,
+`% necessary details`, and `% echo statement` are the three that leak most often. `% why`
+serves the legitimate need behind the first, but bounded — one sentence, local to the
+experiment, never field-level. `% necessary details` becomes `% measured`. `% echo
+statement` has no Results counterpart at all: a paragraph that closes by re-asserting its
+own opening sentence has no `% so-what` and is not finished.
 
 **Override rule.** If the voice reference annotates its sentences inline with its *own*
 label vocabulary, reuse those exact labels instead (voice is borrowed, not invented). If it
@@ -177,9 +210,10 @@ Guidance per section:
   reproducibility values (hyperparameters, versions, thresholds) from the codebase or
   recorded run commands rather than leaving them vague. Keep a References section listing
   each source with its DOI/arXiv ID and an "open / to-confirm" list.
-- **Results.** The subheadings come from Step 4; under each, scaffold the sentence
-  purposes that walk through that figure's evidence (claim → what was measured → outcome →
-  so-what). Numbers and outcomes live here, not in Methods.
+- **Results.** The subheadings come from Step 4; under each, scaffold the sentence purposes
+  that walk through that figure's evidence, using the Results label set from Step 3
+  (optional one-sentence `% why` → `% claim` → `% measured` → `% outcome` → `% so-what`).
+  Numbers and outcomes live here, not in Methods.
 - **Introduction.** Multi-paragraph, following the reference's pattern. A typical arc:
   - *P1 — the problem:* statement → context → necessary details & why it matters →
     However-gap.
@@ -288,11 +322,13 @@ at the stub stage:
   can verify; the bold lead of every figure/table caption is a full declarative sentence,
   not a noun-phrase label.
 - **Scaffold bullets are purposes, not prose.** They say what a sentence must accomplish.
-- **Sentences carry canonical rhetorical labels.** Every scaffold sentence is tagged with
-  the skill's default per-sentence taxonomy (`% statement`, `% context for statement`,
-  `% necessary details`, `% example`, `% example details`, `% echo statement`,
-  `% solution and contributions`; defined in Step 3) and that label rides into the `.tex`
-  as a comment. This is the default, not merely a voice-ref example.
+- **Sentences carry canonical rhetorical labels, and the set depends on the section.**
+  Introduction/Discussion use the argumentative set (`% statement`, `% context for
+  statement`, `% necessary details`, `% example`, `% example details`, `% echo statement`,
+  `% solution and contributions`); Results uses the evidence set (`% why`, `% claim`,
+  `% measured`, `% outcome`, `% so-what`). Both are defined in Step 3, and the label rides
+  into the `.tex` as a comment. Carrying the argumentative set into Results is the most
+  common drift: it yields paragraphs that motivate and restate instead of reporting.
 - **Voice is borrowed, not invented.** Extract tone and cues from a reference paper; reuse
   the reference's own label vocabulary only when it annotates one, otherwise keep the
   canonical labels above. Never invent an ad-hoc taxonomy.
