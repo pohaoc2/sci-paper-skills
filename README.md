@@ -16,6 +16,7 @@ paper-figure-brainstorm  →  paper-figure-refine  →  manuscript-outlining
 | **paper-figure-brainstorm** | Planning/restructuring a figure — decide panel layout via mockups before any plotting code. |
 | **paper-figure-refine** | Rendering/reviewing figure code to publication standards (fonts, spines, multi-panel layout, exports) + final inspection checklist. |
 | **manuscript-outlining** | Outlining a paper from finished figures in the voice of a reference paper, before writing prose. |
+| **manuscript-writing-style** | Drafting, trimming or reviewing manuscript prose and captions against the author's house style (section recipes + sentence checklist). |
 
 The skills are generic — all project specifics (paths, figures, voice references, target
 venue) are parameters you provide each time.

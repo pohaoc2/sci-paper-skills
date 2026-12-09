@@ -17,3 +17,9 @@ NOT a direct edit to a SKILL.md.
   if the current skill already prevents it, do not add the rule (rule inflation is the
   main way this repo degrades).
 - Where it belongs: LESSONS-only (baseline record).
+
+## 2026-12-09 New skill manuscript-writing-style baseline
+- What happened: Before writing the skill, a fresh subagent (project CLAUDE.md loaded, no skill) drafted a Results subsection, caption and Introduction paragraph from fictional notes. It put CIs and SDs in prose, signed effects (+0.14), undefined jargon ("contexts", "consistent"), an unsupported "may limit" speculation, a closing sentence restating the subheading, and an Introduction paragraph with no sentence labels, no "For instance," example and no "However," gap. With the skill, the same task came back without these.
+- Root cause: n/a — recorded baseline for the new skill.
+- Rule that would have prevented it: Re-run this scenario (fictional SpaGNN group ablation) before changing the skill's checklist.
+- Where it belongs: LESSONS-only (baseline record).
