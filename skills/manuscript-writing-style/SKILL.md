@@ -67,6 +67,10 @@ has written the labels, fill each with exactly one sentence that does that job.
 - **Outcomes with numbers**, active voice, present tense, "we". Point values only.
 - **Ending:** what the result enables, or the hand-off ("We next test whether…"). A closing
   sentence that repeats the subheading is not an ending.
+- **Paragraph length 50–250 words** (author, 2026-12-11); a small overrun is acceptable. Applies to
+  every section's paragraphs, not only Results. Share-space Results measure 66–239.
+- **2–5 paragraphs per Results subsection** (share-space: 2, 4, 4, 5). More than five means
+  outcome groups should be merged, or the subsection split under its own subheading.
 - One LaTeX paragraph per step (design, outcome group, hand-off). No `% label` comments in
   Results; no sentence exists only to carry a claim.
 - A comparison that matches known biology says so and cites it ("consistent with the enlarged
@@ -177,4 +181,5 @@ comes from.
       sentences; no CI/SD/n in prose; ends on what it enables or a hand-off.
 - [ ] Captions: title is a sentence; panel entries describe in "key, meaning" form; interpretation
       kept to a minimum; every error bar says what and over what; every abbreviation defined.
+- [ ] Every paragraph 50–250 words (small overrun OK); Results subsections have 2–5 paragraphs.
 - [ ] Every sentence passes checklist rows 1–8.

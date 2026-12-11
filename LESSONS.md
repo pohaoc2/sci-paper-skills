@@ -29,3 +29,9 @@ NOT a direct edit to a SKILL.md.
 - Root cause: manuscript-writing-style and latex_scaffold stated the rule as absolute.
 - Rule that would have prevented it: prefer moving interpretation to Results, but keep a short interpretive clause when the author wants it; ask before deleting one.
 - Where it belongs: applied (author-approved) to manuscript-writing-style Captions and manuscript-outlining/references/latex_scaffold.md; same edit added the share-space caption patterns (shared lead-in, "key, meaning" pairs, n per subset, refer-don't-repeat, define at first use).
+
+## 2026-12-11 Paragraph length and count unstated
+- What happened: a storyline draft had 9 paragraphs under one Results subheading; the author said paragraphs should be 50–250 words (small overrun OK) and nine is too many; the skill stated neither.
+- Root cause: manuscript-writing-style gave paragraph roles but no length or count bounds.
+- Rule that would have prevented it: paragraphs 50–250 words; 2–5 paragraphs per Results subsection (share-space measured 2–5, 66–239 words).
+- Where it belongs: applied (author-stated) to manuscript-writing-style Results recipe and self-check.
