@@ -97,12 +97,33 @@ has written the labels, fill each with exactly one sentence that does that job.
 
 ### Captions
 
-- **Title:** one declarative sentence stating the figure's deliverable.
-- **Body describes only:** for each panel, what is drawn — axes and units, marks, colors,
-  symbols (†, *), what the error bar is (SD/SE/CI, over what, n), the data source. Text printed
-  inside the figure that explains (annotations, notes beside a colorbar) moves to the caption.
-- **No interpretation:** "because", "so", "indicating", "which means" clauses move to a
-  proposed Results sentence.
+Model: the author's share-space paper (main captions 100–320 words, SI 30–170).
+
+- **Title:** one declarative sentence stating the figure's deliverable; two clauses joined by
+  "and" or "but" may carry two findings.
+- **Shared lead-in (optional):** after the title, one sentence with what every panel shares —
+  data set, n, rendering or inference setting — so panels do not repeat it.
+  ✅ "Edits on 300 held-out CRC36 tiles, each rendered with the tile's own UNI-2h reference and
+  starting noise; H and E z-scored within each tile."
+- **Panels describe:** for each panel, what is drawn — axes and units, marks, colors, symbols
+  (†, *), what the error bar is (SD/SE/CI, over what, n), the data source. Text printed inside the
+  figure that explains (annotations, marker keys, notes beside a colorbar) moves to the caption.
+- **Key, meaning:** give encodings as "key, meaning" pairs separated by semicolons, not full
+  sentences.
+  ✅ "dashed, mean; dotted, the difference in real H&E; filled, CI excludes zero; blue, favorable."
+  ❌ "The dashed line indicates the mean and the dotted line shows the difference in real H&E."
+- **n per subset:** when a metric or panel uses a subset, give its n there.
+  ✅ "PQ and DICE: the 298 with a non-empty target mask"; "n = 203 (type swap), 212 (state swap)".
+- **Refer, don't repeat:** a panel encoded like an earlier one says so ("As B, unpaired
+  inference"; "Units and shading as Fig. 5D").
+- **Define at first use:** every abbreviation and symbol on the figure is defined in its own
+  caption ("Params, trainable parameters"), so each caption reads on its own. Say where a
+  quantity is absent ("FUD has no SD").
+- **Interpretation: avoid where possible, not forbidden.** Prefer moving "because", "so",
+  "indicating", "which means" clauses and stated results to Results. A short interpretive clause may
+  stay when the author wants the figure readable on its own; keep it out of the panel entries,
+  which only describe. Author preference varies: keep the sentence in the draft and propose the move; remove it only after
+  the author agrees.
 - Define a quantity once in the caption instead of repeating it in every row or label.
 - Short: if a caption needs a paragraph to explain a panel, the panel or the term is unclear —
   say so to the author.
@@ -154,5 +175,6 @@ comes from.
       its contribution; gap opens with "However,"; contribution ties back to paragraph 1.
 - [ ] Results: first sentence tests/motivates without restating the subheading; measurement ≤ 2
       sentences; no CI/SD/n in prose; ends on what it enables or a hand-off.
-- [ ] Captions: title is a sentence; body only describes; every error bar says what and over what.
+- [ ] Captions: title is a sentence; panel entries describe in "key, meaning" form; interpretation
+      kept to a minimum; every error bar says what and over what; every abbreviation defined.
 - [ ] Every sentence passes checklist rows 1–8.

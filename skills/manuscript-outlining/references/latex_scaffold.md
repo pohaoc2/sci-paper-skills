@@ -59,15 +59,16 @@ the page). When a table *should* span the text width, use `tabularx` + `booktabs
 gaps — and weight the columns (`\hsize`) so cells stay on one line; otherwise let a natural
 `tabular` size to its content.
 
-## Captions describe; the main text interprets
+## Captions describe; the main text interprets (preference)
 
 A caption objectively states what the figure shows — the bold title line, what each
 panel/axis/bar/column is, units, *n*, error-bar meaning, and a one-line gloss of each metric or
-symbol so the panel is readable standalone. It does **not** draw the conclusion: comparative
-claims, effect sizes, trends ("X increases ~5-fold", "A > B"), and any "indicating that…"
-interpretation belong in Results (or Discussion for portability/limitation reads), not the
-caption. When transcribing a registry caption that bundles an interpretive sentence, move that
-sentence into the relevant body section and leave the caption purely descriptive. Mirror the
+symbol so the panel is readable standalone. It avoids drawing the conclusion where possible:
+comparative claims, effect sizes, trends ("X increases ~5-fold", "A > B"), and "indicating
+that…" interpretation preferably go in Results (or Discussion for portability/limitation reads).
+This is a preference, not a ban: author practice varies, so when transcribing a registry caption
+that bundles an interpretive sentence, propose moving it to the body section and keep it if the
+author prefers (see manuscript-writing-style, Captions). Mirror the
 voice reference's column/panel phrasing — e.g. parenthetical position labels ("the ground truth
 (top) and predicted (middle) labels") and plain left-to-right column lists.
 

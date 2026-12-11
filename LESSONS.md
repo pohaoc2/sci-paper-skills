@@ -23,3 +23,9 @@ NOT a direct edit to a SKILL.md.
 - Root cause: n/a — recorded baseline for the new skill.
 - Rule that would have prevented it: Re-run this scenario (fictional SpaGNN group ablation) before changing the skill's checklist.
 - Where it belongs: LESSONS-only (baseline record).
+
+## 2026-12-11 Caption interpretation is a preference
+- What happened: drafting paper captions (sim-exp-validation storyline), the agent treated "no interpretation in captions" as a hard rule; the author said practice varies by person and it should be "avoid where possible, not mandatory".
+- Root cause: manuscript-writing-style and latex_scaffold stated the rule as absolute.
+- Rule that would have prevented it: prefer moving interpretation to Results, but keep a short interpretive clause when the author wants it; ask before deleting one.
+- Where it belongs: applied (author-approved) to manuscript-writing-style Captions and manuscript-outlining/references/latex_scaffold.md; same edit added the share-space caption patterns (shared lead-in, "key, meaning" pairs, n per subset, refer-don't-repeat, define at first use).
