@@ -41,3 +41,9 @@ NOT a direct edit to a SKILL.md.
 - Root cause: the figure skills checked rendering (overlap, density) but not whether each panel's encoding carries its claim in story order.
 - Rule that would have prevented it: run a panel–claim audit before mockups (comparator on the axis, no fitted-term evidence, story order, area matches content, no duplicates); plot every value + mean marker, seeded jitter, no lines across categories, ≤ ~5 plain-word legend entries.
 - Where it belongs: applied (author asked "可以更新skill?") to paper-figure-brainstorm (Panel–claim audit), paper-figure-refine (Values, Intervals, and Pairing; legend rules; checklist) and manuscript-writing-style Captions (story order, state pooling).
+
+## 2026-12-11 Panel letter case per journal
+- What happened: the skill-update test subagent renamed panels a–e to A–D because paper-figure-refine said "bold capitals"; the author's figures use Nature Communications bold lowercase.
+- Root cause: refine fixed one case instead of deferring to the venue.
+- Rule that would have prevented it: panel letter case follows the target journal; no journal → match sibling figures, else ask.
+- Where it belongs: applied (author: "依照期刊") to paper-figure-refine Guiding Principle and Panel Labels.

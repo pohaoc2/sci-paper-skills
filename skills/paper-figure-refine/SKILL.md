@@ -20,7 +20,9 @@ it tells the reader; if nothing, remove it.
   and colorblind-safe).
 - **Say each label once.** Shared titles belong on a shared axis (one column/row title),
   not repeated in every sub-panel. Remove redundant subtitles and legends the axis implies.
-- **Panel letters are bold capitals** (A, B, C …), aligned by row and column.
+- **Panel letter case follows the target journal** (e.g. Nature family incl. Nature Communications: bold
+  lowercase a, b, c; Cell Press: bold capitals A, B, C), aligned by row and column. If no journal is
+  set, match the paper's sibling figures; if none exist, ask.
 - Fewer panels, fewer colors, fewer words — but never drop data the deliverable needs.
 
 ## Workflow
@@ -120,7 +122,7 @@ Useful implementation patterns:
 
 ## Panel Labels
 
-- Put bold A, B, C, ... labels on every panel.
+- Put a bold letter on every panel, in the target journal's case (see Guiding Principle).
 - Align labels in the same row to a shared top baseline.
 - Align labels in the same column to a shared left edge.
 - Render labels at the figure resolution. Do not resize rendered labels afterward.
