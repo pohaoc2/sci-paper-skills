@@ -79,6 +79,26 @@ scatter, correlation heatmap).
 Capture the answers as a compact brief before moving on. If the answers reveal the
 figure is really two figures, propose splitting before designing.
 
+### Panel–claim audit (before any mockup)
+
+Check every proposed panel against the main message and the paper's storyline. Each item
+below came from an author correction; a panel that fails one is redesigned, moved to SI or
+dropped before layout work starts.
+
+1. **The comparator is on the axis.** If the claim is "X beats Y", X and Y appear in the same
+   panel on the same scale. Prefer absolute values to a difference of differences.
+   ❌ Plotting only "patch minus CPM-day-0 distance" for a "CPM is better than patch" claim.
+2. **Evidence is not circular.** A statistic the model was fitted to cannot show that the fit
+   works; open the objective's term list and check. Use held-out readouts, or label the panel
+   as "what the fit matched".
+3. **Story order.** A condition, mechanism or term appears (in a panel, legend or caption) only
+   from the figure that introduces it. Each figure answers one storyline question; extra
+   conditions go to SI.
+4. **Area matches content.** A panel that carries one fact gets a small footprint (e.g. a narrow
+   panel aligned with existing rows); the full version goes to SI.
+5. **No duplicates.** Do not draw the same content twice (e.g. an identical day-0 column in
+   every row, or a panel repeating another panel's tile).
+
 ### Ask vs default
 
 Block on the user only for answers that change the deliverable and cannot be inferred:

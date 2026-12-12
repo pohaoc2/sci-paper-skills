@@ -162,6 +162,23 @@ If the project already has a combined preview artifact, open it directly and che
 - Use colorblind-safe palettes. Shape, line style, label, or position should carry categorical distinction, not color alone.
 - Put legends below or beside the plot when practical, with no frame and no title unless the title disambiguates.
 - Keep background fills or region shading subtle. Annotation text should be black unless color encodes meaning.
+- Legend entries are plain words a reader understands without the rest of the figure
+  ("cells at random positions in each patch", not "jittered" or another panel's shorthand
+  such as "round / outlines"). Aim for at most about five entries plus reference lines; more
+  means the panel compares too much.
+- A panel letter sits above its own legend, never below a legend shared with other panels.
+
+## Values, Intervals, and Pairing
+
+- With up to a few dozen units per group, plot every value (dots) plus a large marker or short
+  tick for the mean/median. Do not plot only mean ± a wide interval when the claim is a paired
+  (within-unit) change: an interval of absolute levels shows between-unit spread and hides the
+  pairing.
+- Jitter with a seeded random offset or a beeswarm. Never offset dots by their rank or value:
+  that draws a diagonal slope the reader reads as a trend.
+- Do not join categorical conditions with lines (one line per unit across conditions reads as
+  a zigzag). Give the pairing as paired-difference numbers in the caption, or as a separate
+  paired-difference panel.
 
 ## Reference Lines and Error Bars
 
@@ -189,6 +206,8 @@ Before finishing, open the rendered image and check:
 - Axis labels include metric and units where applicable.
 - Shared tick precision is consistent.
 - Marker, legend, and color mappings match related figures.
+- Dots are not offset by rank; no lines join categorical conditions; every legend entry is in
+  plain words.
 - Export widths match the intended single-column/full-column, half-column, or double-column classes.
 - The combined preview, when relevant, shows consistent font sizes, line weights, marker sizes, and visual density across all figures.
 

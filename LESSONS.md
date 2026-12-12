@@ -35,3 +35,9 @@ NOT a direct edit to a SKILL.md.
 - Root cause: manuscript-writing-style gave paragraph roles but no length or count bounds.
 - Rule that would have prevented it: paragraphs 50–250 words; 2–5 paragraphs per Results subsection (share-space measured 2–5, 66–239 words).
 - Where it belongs: applied (author-stated) to manuscript-writing-style Results recipe and self-check.
+
+## 2026-12-11 Figure rounds: claim, order, encoding
+- What happened: over several sim-exp-validation Fig 2/3 rounds the author corrected: a "CPM beats patch" panel that plotted only patch-minus-CPM differences (no CPM on the axis); a panel showing fitted statistics that were D objective terms (circular); mechanism names in Fig 1–2 before Fig 3 introduces them; a whole panel row for one temporal fact; an identical day-0 column repeated in every row; mean ± wide bootstrap CI hiding paired changes; dots offset by rank (diagonal slide); grey lines joining conditions; legends with 10+ entries and shorthand ("round / outlines").
+- Root cause: the figure skills checked rendering (overlap, density) but not whether each panel's encoding carries its claim in story order.
+- Rule that would have prevented it: run a panel–claim audit before mockups (comparator on the axis, no fitted-term evidence, story order, area matches content, no duplicates); plot every value + mean marker, seeded jitter, no lines across categories, ≤ ~5 plain-word legend entries.
+- Where it belongs: applied (author asked "可以更新skill?") to paper-figure-brainstorm (Panel–claim audit), paper-figure-refine (Values, Intervals, and Pairing; legend rules; checklist) and manuscript-writing-style Captions (story order, state pooling).

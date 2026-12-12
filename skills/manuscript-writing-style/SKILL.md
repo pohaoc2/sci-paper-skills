@@ -129,6 +129,11 @@ Model: the author's share-space paper (main captions 100–320 words, SI 30–17
   which only describe. Author preference varies: keep the sentence in the draft and propose the move; remove it only after
   the author agrees.
 - Define a quantity once in the caption instead of repeating it in every row or label.
+- **Introduce in story order:** do not name a condition, mechanism or model variant in a caption
+  before the figure that introduces it; describe the panel generically ("CPM simulation of the
+  window at day 14") and keep the run details in Methods.
+- **State pooling:** when a value pools time points, windows or seeds, say so where it is given
+  ("pooled over days 14–28; n = 14 windows (CRC16), 13 (CRC34)").
 - Short: if a caption needs a paragraph to explain a panel, the panel or the term is unclear —
   say so to the author.
 
